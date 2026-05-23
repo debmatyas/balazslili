@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budapest Kaland - Térkép</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="map-page">
+    <div class="map-header">
+        <h2>Válaszd ki a következő állomást!</h2>
+        <a href="index.html" class="back-button">Vissza</a>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        var map = L.map('map').setView([47.4979, 19.0402], 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        var locations = [
+            { name: "Vajdahunyad vára - Anonymus szobor", coords: [47.5148, 19.0827] },
+            { name: "Hősök tere - Millenniumi emlékmű", coords: [47.5149, 19.0777] },
+            { name: "Szent István Bazilika", coords: [47.5009, 19.0540] },
+            { name: "Magyar Állami Operaház", coords: [47.5028, 19.0583] },
+            { name: "Lánchíd - Oroszlánok", coords: [47.4990, 19.0437] },
+            { name: "Halászbástya", coords: [47.5022, 19.0348] },
+            { name: "Mátyás-templom", coords: [47.5019, 19.0342] },
+            { name: "Szabadság tér - Interaktív szökőkút", coords: [47.5037, 19.0505] },
+            { name: "Országház (Parlament)", coords: [47.5071, 19.0456] },
+            { name: "Erzsébet tér - Óriáskerék", coords: [47.4985, 19.0515] },
+            { name: "Dohány utcai Zsinagóga", coords: [47.4959, 19.0601] },
+            { name: "Fővám tér - Szabadság híd", coords: [47.4855, 19.0549] },
+            { name: "Gellért-hegy - Sziklatemplom", coords: [47.4849, 19.0522] },
+            { name: "Várkert Bazár", coords: [47.4949, 19.0448] },
+            { name: "Margitsziget - Zenélő kút", coords: [47.5295, 19.0503] }
+        ];
+
+        locations.forEach(function(loc) {
+            var marker = L.marker(loc.coords).addTo(map);
+            
+            // Popup tartalom linkkel
+            var popupContent = '<b>' + loc.name + '</b><br><br>' +
+                               '<a href="fejlesztes.html" style="color: #d4af37; font-weight: bold; text-decoration: none;">Megnézem a feladatot →</a>';
+            
+            marker.bindPopup(popupContent);
+
+            // Egér ráhúzáskor (hover) automatikusan nyíljon meg a popup
+            marker.on('mouseover', function (e) {
+                this.openPopup();
+            });
+        });
+    </script>
+</body>
+</html>
